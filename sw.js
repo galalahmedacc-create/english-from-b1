@@ -1,4 +1,4 @@
-const CACHE = 'english-v6';
+const CACHE = 'english-v7';
 const ASSETS = [
   './','./index.html','./style.css?v=3',
   './data-core.js?v=6','./data-b1.js?v=6','./data-b1b.js?v=6','./data-b2b.js?v=6','./data-b2.js?v=6','./data-c1.js?v=6','./data-c2.js?v=6',

@@ -135,7 +135,14 @@
     h += A.backRow(lv.id);
     h += '<h1 class="large" style="font-size:28px">' + esc(l.title) + '</h1>';
     if (l.en) h += '<div class="page-sub"><span class="en" style="font-size:16px;color:var(--label-2)">' + esc(l.en) + '</span></div>';
-    h += '<div class="lesson-goal">🎯 ' + esc(l.goal) + '</div>';
+    var enRule = (window.RULE_EN || {})[l.id];
+    var arabicForced = window.__LANG_AR === l.id;
+    var showEn = !!(enRule && (lv.id === 'C1' || lv.id === 'C2') && !arabicForced);
+    h += '<div class="lesson-goal">🎯 ' + esc(showEn && enRule.goal ? enRule.goal : l.goal) + '</div>';
+    if (lv.id === 'C1' && enRule) {
+      h += '<button class="pill accent" data-act="lang-toggle" data-id="' + l.id + '" style="margin-bottom:10px">' +
+        (arabicForced ? 'English' : 'بالعربي') + '</button>';
+    }
     if ((l.codes || []).length) {
       h += '<div class="goal-row">';
       (l.codes || []).forEach(function (c) { if (ERRORS[c]) h += '<span class="pill">' + esc(ERRORS[c].ar) + '</span>'; });
@@ -161,18 +168,23 @@
     }
 
     if (l.rule) {
-      h += '<div class="section-title">القاعدة</div>';
-      h += '<div class="card rule-card"><h3>' + esc(l.rule.title) + '</h3>' +
-        (l.rule.hook ? '<p style="margin-bottom:8px">' + l.rule.hook + '</p>' : '') +
-        '<p>' + l.rule.explain + '</p></div>';
-      if (l.rule.notice) {
-        h += '<div class="notice" id="notice"><div class="kicker">لاحظ</div>' +
-          '<div class="notice-q">' + l.rule.notice.q + '</div>' +
-          '<div class="notice-a">' + l.rule.notice.a + '</div>' +
-          '<button class="notice-btn" data-act="notice">شوف الإجابة ↓</button></div>';
+      var rTitle = showEn ? enRule.title : l.rule.title;
+      var rExplain = showEn ? enRule.explain : l.rule.explain;
+      var rTrap = showEn ? enRule.trap : l.rule.trap;
+      var nQ = showEn ? enRule.notice.q : (l.rule.notice && l.rule.notice.q);
+      var nA = showEn ? enRule.notice.a : (l.rule.notice && l.rule.notice.a);
+      h += '<div class="section-title">' + (showEn ? 'The rule' : 'القاعدة') + '</div>';
+      h += '<div class="card rule-card' + (showEn ? ' ltrq' : '') + '"><h3>' + esc(rTitle) + '</h3>' +
+        (!showEn && l.rule.hook ? '<p style="margin-bottom:8px">' + l.rule.hook + '</p>' : '') +
+        '<p>' + rExplain + '</p></div>';
+      if (nQ) {
+        h += '<div class="notice" id="notice"><div class="kicker">' + (showEn ? 'Notice' : 'لاحظ') + '</div>' +
+          '<div class="notice-q">' + nQ + '</div>' +
+          '<div class="notice-a">' + nA + '</div>' +
+          '<button class="notice-btn" data-act="notice">' + (showEn ? 'Show the answer ↓' : 'شوف الإجابة ↓') + '</button></div>';
       }
-      if (l.rule.trap) {
-        h += '<div class="trap"><div class="kicker">⚠️ الفخ</div>' + l.rule.trap + '</div>';
+      if (rTrap) {
+        h += '<div class="trap"><div class="kicker">' + (showEn ? '⚠️ The trap' : '⚠️ الفخ') + '</div>' + rTrap + '</div>';
       }
     }
 

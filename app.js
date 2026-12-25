@@ -98,6 +98,12 @@
       if (l && l.scene) A.speakLines(l.scene.map(function (b) { return b.en; }), { rate: window.__RATE || 1 });
       return;
     }
+    if (act === 'lang-toggle') {
+      var lid = el.getAttribute('data-id');
+      window.__LANG_AR = (window.__LANG_AR === lid) ? null : lid;
+      A.render();
+      return;
+    }
     if (act === 'notice') {
       var n = document.getElementById('notice');
       if (n) { n.classList.toggle('open'); el.textContent = n.classList.contains('open') ? 'اخفي' : 'شوف الإجابة ↓'; }
