@@ -308,3 +308,7 @@ h1.large{font-size:var(--fs-large);letter-spacing:-.9px;line-height:1.15;margin:
 .lesson-goal{background:var(--accent-soft);color:var(--accent-ink);border-radius:12px;padding:10px 14px;
   font-size:14px;font-weight:600;line-height:1.6;margin-bottom:8px}
 .goal-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+
+.q-text.ltrq{direction:ltr;text-align:left;font-family:var(--font-en);letter-spacing:-.2px}
+.opt .t.en{text-align:left}
+.q-en{display:block;direction:ltr;text-align:left;font-family:var(--font-en)}

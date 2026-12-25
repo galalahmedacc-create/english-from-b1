@@ -1,9 +1,9 @@
-const CACHE = 'english-v5';
+const CACHE = 'english-v6';
 const ASSETS = [
   './','./index.html','./style.css?v=3',
-  './data-core.js?v=5','./data-b1.js?v=5','./data-b1b.js?v=5','./data-b2b.js?v=5','./data-b2.js?v=5','./data-c1.js?v=5','./data-c2.js?v=5',
-  './data-diag.js?v=5','./data-shadow.js?v=5','./data-listen.js?v=5','./course.js?v=5',
-  './app-core.js?v=5','./app-ui.js?v=5','./app-diag.js?v=5','./app-extra.js?v=5','./app-practice.js?v=5','./app.js?v=5',
+  './data-core.js?v=6','./data-b1.js?v=6','./data-b1b.js?v=6','./data-b2b.js?v=6','./data-b2.js?v=6','./data-c1.js?v=6','./data-c2.js?v=6',
+  './data-diag.js?v=6','./data-shadow.js?v=6','./data-listen.js?v=6','./course.js?v=6',
+  './app-core.js?v=6','./app-ui.js?v=6','./app-diag.js?v=6','./app-extra.js?v=6','./app-practice.js?v=6','./app.js?v=6',
   './manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'
 ];
 self.addEventListener('install', e => {

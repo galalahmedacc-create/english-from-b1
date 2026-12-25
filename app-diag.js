@@ -83,7 +83,7 @@
         '<button class="btn btn-ghost btn-sm" data-act="diag-play" data-rate="1.5">١.٥×</button></div></div>';
     }
     h += '<div class="q-kicker">' + skillName(s.skill) + ' · ' + s.band + '</div>';
-    h += '<div class="q-text">' + esc(s.q) + '</div>';
+    h += '<div class="q-text ltrq">' + esc(s.q) + '</div>';
     h += '<div class="opts">';
     s.opts.forEach(function (o, i) {
       var txt = typeof o === 'string' ? o : o.t;
@@ -96,7 +96,7 @@
 
   function stepWrite(s) {
     var h = '<div class="q-kicker">كتابة · ' + s.band + '</div>';
-    h += '<div class="q-text" style="font-size:18px">' + esc(s.prompt) + '</div>';
+    h += '<div class="q-text ltrq" style="font-size:18px">' + esc(s.prompt) + '</div>';
     if (s.ar) h += '<div class="muted" style="margin-bottom:12px">' + esc(s.ar) + '</div>';
     h += '<textarea class="write-in" id="diag-write" placeholder="Write here in English…"></textarea>';
     h += '<div class="small" style="margin-top:8px">على الأقل ' + N(s.min) + ' كلمة. اكتب زي ما بتكتب في الشغل — مش لازم تكون مثالي.</div>';
@@ -112,7 +112,7 @@
       h += '<div class="audio-bar" style="margin:12px 0"><button class="btn btn-soft btn-sm" data-act="say" data-text="' + esc(s.target) + '">🔊 اسمعها الأول</button>' +
         '<button class="btn btn-ghost btn-sm" data-act="say" data-rate="0.7" data-text="' + esc(s.target) + '">🐢 بطيء</button></div>';
     } else {
-      h += '<div class="q-text" style="font-size:18px">' + esc(s.prompt) + '</div>';
+      h += '<div class="q-text ltrq" style="font-size:18px">' + esc(s.prompt) + '</div>';
       if (s.ar) h += '<div class="muted" style="margin-bottom:10px">' + esc(s.ar) + '</div>';
     }
     h += '<button class="mic' + (window.__MICON ? ' rec' : '') + '" data-act="diag-mic"><span class="dot"></span>' + (window.__MICON ? 'بيسمع… اتكلم' : 'اضغط واتكلم') + '</button>';

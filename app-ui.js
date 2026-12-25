@@ -231,7 +231,7 @@
     h += A.backRow('الدرس');
     h += '<div class="bar" style="margin:8px 0 18px"><i style="width:' + Math.round(s.i / s.items.length * 100) + '%"></i></div>';
     h += '<div class="q-kicker">سؤال ' + N(s.i + 1) + ' من ' + N(s.items.length) + '</div>';
-    h += '<div class="q-text">' + esc(q.q) + '</div>';
+    h += '<div class="q-text ltrq">' + esc(q.q) + '</div>';
     h += '<div class="opts">';
     q.opts.forEach(function (o, i) {
       var cls = 'opt';
