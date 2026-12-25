@@ -1,11 +1,13 @@
 const CACHE = 'english-v8';
-const ASSETS = [
-  './','./index.html','./style.css?v=3',
-  './data-core.js?v=6','./data-b1.js?v=6','./data-b1b.js?v=6','./data-b2b.js?v=6','./data-b2.js?v=6','./data-c1.js?v=6','./data-c2.js?v=6',
-  './data-diag.js?v=6','./data-shadow.js?v=6','./data-listen.js?v=6','./course.js?v=6',
-  './app-core.js?v=6','./app-ui.js?v=6','./app-diag.js?v=6','./app-extra.js?v=6','./app-practice.js?v=6','./app.js?v=6',
-  './manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png'
+const V = '?v=8';
+const FILES = [
+  'index.html','style.css','data-core.js','data-b1.js','data-b1b.js','data-b1c.js',
+  'data-b2.js','data-b2b.js','data-b2c.js','data-c1.js','data-c2.js','data-diag.js',
+  'data-shadow.js','data-i18n.js','data-listen.js','data-listen2.js','course.js',
+  'app-core.js','app-ui.js','app-diag.js','app-extra.js','app-practice.js','app.js',
+  'manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'
 ];
+const ASSETS = ['./'].concat(FILES.map(f => './' + f + (f.endsWith('.png') || f.endsWith('.webmanifest') ? '' : V)));
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
