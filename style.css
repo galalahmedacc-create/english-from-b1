@@ -312,3 +312,6 @@ h1.large{font-size:var(--fs-large);letter-spacing:-.9px;line-height:1.15;margin:
 .q-text.ltrq{direction:ltr;text-align:left;font-family:var(--font-en);letter-spacing:-.2px}
 .opt .t.en{text-align:left}
 .q-en{display:block;direction:ltr;text-align:left;font-family:var(--font-en)}
+
+.ltrq, .ltrq *{text-align:left!important}
+.rule-card.ltrq h3{letter-spacing:-.3px}

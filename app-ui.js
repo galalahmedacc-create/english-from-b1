@@ -182,13 +182,13 @@
         (!showEn && l.rule.hook ? '<p style="margin-bottom:8px">' + l.rule.hook + '</p>' : '') +
         '<p>' + rExplain + '</p></div>';
       if (nQ) {
-        h += '<div class="notice" id="notice"><div class="kicker">' + (showEn ? 'Notice' : 'لاحظ') + '</div>' +
+        h += '<div class="notice' + (showEn ? ' ltrq' : '') + '" id="notice"><div class="kicker">' + (showEn ? 'Notice' : 'لاحظ') + '</div>' +
           '<div class="notice-q">' + nQ + '</div>' +
           '<div class="notice-a">' + nA + '</div>' +
           '<button class="notice-btn" data-act="notice">' + (showEn ? 'Show the answer ↓' : 'شوف الإجابة ↓') + '</button></div>';
       }
       if (rTrap) {
-        h += '<div class="trap"><div class="kicker">' + (showEn ? '⚠️ The trap' : '⚠️ الفخ') + '</div>' + rTrap + '</div>';
+        h += '<div class="trap' + (showEn ? ' ltrq' : '') + '"><div class="kicker">' + (showEn ? '⚠️ The trap' : '⚠️ الفخ') + '</div>' + rTrap + '</div>';
       }
     }
 
