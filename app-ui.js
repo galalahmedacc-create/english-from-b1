@@ -138,7 +138,11 @@
     var enRule = (window.RULE_EN || {})[l.id];
     var arabicForced = window.__LANG_AR === l.id;
     var showEn = !!(enRule && (lv.id === 'C1' || lv.id === 'C2') && !arabicForced);
-    h += '<div class="lesson-goal">🎯 ' + esc(showEn && enRule.goal ? enRule.goal : l.goal) + '</div>';
+    if (showEn && enRule.goal) {
+      h += '<div class="lesson-goal ltrq">🎯 ' + esc(enRule.goal) + '</div>';
+    } else {
+      h += '<div class="lesson-goal">🎯 ' + esc(l.goal) + '</div>';
+    }
     if (lv.id === 'C1' && enRule) {
       h += '<button class="pill accent" data-act="lang-toggle" data-id="' + l.id + '" style="margin-bottom:10px">' +
         (arabicForced ? 'English' : 'بالعربي') + '</button>';

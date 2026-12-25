@@ -1,5 +1,5 @@
-const CACHE = 'english-v8';
-const V = '?v=8';
+const CACHE = 'english-v9';
+const V = '?v=9';
 const FILES = [
   'index.html','style.css','data-core.js','data-b1.js','data-b1b.js','data-b1c.js',
   'data-b2.js','data-b2b.js','data-b2c.js','data-c1.js','data-c2.js','data-diag.js',
