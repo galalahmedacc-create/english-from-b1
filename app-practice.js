@@ -159,7 +159,7 @@
       return A.shell(h);
     }
     h += '<div class="q-kicker">سؤال ' + N(st.i + 1) + ' من ' + N((c.items || []).length) + '</div>';
-    h += '<div class="q-text" style="font-size:18px">' + esc(q.q) + '</div><div class="opts">';
+    h += '<div class="q-text ltrq" style="font-size:18px">' + esc(q.q) + '</div><div class="opts">';
     q.opts.forEach(function (o, i) {
       var cls = 'opt';
       if (st.answered) { if (i === q.a) cls += ' ok'; else if (i === st.pick) cls += ' no'; else cls += ' dim'; }

@@ -166,7 +166,7 @@
     var h = A.topbar({ sub: 'مراجعة · ' + N(R.i + 1) + '/' + N(R.items.length) });
     h += '<div class="bar" style="margin:6px 0 16px"><i style="width:' + Math.round(R.i / R.items.length * 100) + '%"></i></div>';
     h += '<div class="q-kicker">' + esc(it.lesson.id) + ' · مراجعة</div>';
-    h += '<div class="q-text">' + esc(q.q) + '</div><div class="opts">';
+    h += '<div class="q-text ltrq">' + esc(q.q) + '</div><div class="opts">';
     q.opts.forEach(function (o, i) {
       var txt = typeof o === 'string' ? o : o.t;
       var cls = 'opt';
